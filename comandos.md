@@ -13,3 +13,6 @@ npx tsc --init
 ## Instalar express
 npm i express@4.19.2
 npm i --save-dev @types/express
+
+## Instalar o zod
+npm i zod@3.23.8

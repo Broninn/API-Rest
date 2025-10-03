@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { AppError } from "../utils/AppError";
+import { z } from "zod";
 
 export class ProductsController {
   index(req: Request, res: Response) {
@@ -10,7 +11,12 @@ export class ProductsController {
   show(req: Request, res: Response) {}
 
   create(req: Request, res: Response) {
-    const { name, price } = req.body;
+    const bodySchema = z.object({
+      name: z.string().min(3),
+      price: z.number().positive(),
+    });
+
+    const { name, price } = bodySchema.parse(req.body);
 
     // throw new Error("Erro inesperado.");
     // throw new AppError("Erro de aplicação.");
