@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
+import { AppError } from "../utils/AppError";
 
 export class ProductsController {
-    
   index(req: Request, res: Response) {
     const { page, limit } = req.query;
     return res.send(`Página ${page} - Exibindo ${limit} produtos por página`);
@@ -11,6 +11,9 @@ export class ProductsController {
 
   create(req: Request, res: Response) {
     const { name, price } = req.body;
+
+    // throw new Error("Erro inesperado.");
+    // throw new AppError("Erro de aplicação.");
     res.status(201).json({ name, price, user_id: req.user_id });
   }
 
