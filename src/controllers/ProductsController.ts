@@ -12,8 +12,17 @@ export class ProductsController {
 
   create(req: Request, res: Response) {
     const bodySchema = z.object({
-      name: z.string().min(3),
-      price: z.number().positive(),
+      name: z
+        .string({
+          required_error: "O nome é obrigatório",
+        })
+        .trim()
+        .min(6, { message: "O nome deve ter no mínimo 6 caracteres" }),
+      price: z
+        .number({
+          required_error: "O preço é obrigatório",
+        })
+        .positive({ message: "O preço deve ser positivo" }), //.nullish() -> deixar opcional
     });
 
     const { name, price } = bodySchema.parse(req.body);
